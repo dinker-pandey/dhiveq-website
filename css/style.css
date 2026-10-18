@@ -6,8 +6,8 @@
 
 body {
     font-family: Poppins, sans-serif;
-    background: #081528;
-    color: #fff;
+    background: #F8FAFC;
+    color: #0F172A;
     scroll-behavior: smooth
 }
 
@@ -21,8 +21,9 @@ header {
     position: fixed;
     top: 0;
     width: 100%;
-    background: #cdcbdadd;
+    background: #FFFFFF;
     backdrop-filter: blur(8px);
+    border-bottom: 1px solid #E2E8F0;
     z-index: 10
 }
 
@@ -38,14 +39,15 @@ header {
 }
 
 .nav a {
-    color: #fff;
+    color: #334155;
     text-decoration: none;
     margin-left: 20px
 }
 
 .hero {
     padding: 130px 0 80px;
-    background: linear-gradient(135deg, #9e939d, #123a6b)
+    background: linear-gradient(135deg, #F8FAFC, #E8F0FA);
+    color: #0F172A
 }
 
 .hero-grid {
@@ -60,13 +62,13 @@ header {
 }
 
 .hero h1 span {
-    color: #d9a63c
+    color: #B88620
 }
 
 .tag {
     font-size: 26px;
     margin: 20px 0;
-    color: #e4c36d
+    color: #946B16
 }
 
 .hero-logo img {
@@ -77,8 +79,8 @@ header {
 
 .btn {
     display: inline-block;
-    background: #d9a63c;
-    color: #081528;
+    background: #D9A63C;
+    color: #0F172A;
     padding: 14px 28px;
     border-radius: 30px;
     text-decoration: none;
@@ -88,26 +90,28 @@ header {
 }
 
 .light {
-    background: #f7f8fc;
-    color: #222;
+    background: #FFFFFF;
+    color: #334155;
     padding: 80px 0
 }
 
 .light h2,
 .dark h2 {
     font: 700 40px Cinzel, serif;
-    margin-bottom: 20px
+    margin-bottom: 20px;
+    color: #0F172A
 }
 
 .light h3 {
     font-size: 34px;
-    color: #0b2b63;
+    color: #1E3A5F;
     margin-bottom: 10px
 }
 
 .dark {
     padding: 80px 0;
-    background: #081528
+    background: #F1F5F9;
+    color: #334155
 }
 
 .cards {
@@ -118,7 +122,8 @@ header {
 }
 
 .card {
-    background: #12294a;
+    background: #FFFFFF;
+    border: 1px solid #E2E8F0;
     padding: 30px;
     border-radius: 18px;
     transition: .3s
@@ -126,7 +131,7 @@ header {
 
 .card:hover {
     transform: translateY(-8px);
-    box-shadow: 0 10px 30px #0006
+    box-shadow: 0 10px 30px #0F172A12
 }
 
 form {
@@ -139,7 +144,9 @@ input,
 textarea {
     padding: 14px;
     border-radius: 10px;
-    border: 1px solid #ccc;
+    border: 1px solid #CBD5E1;
+    background: #FFFFFF;
+    color: #0F172A;
     font: inherit
 }
 
@@ -150,7 +157,8 @@ textarea {
 footer {
     text-align: center;
     padding: 25px;
-    background: #06122e
+    background: #E2E8F0;
+    color: #334155
 }
 
 @media(max-width:900px) {
