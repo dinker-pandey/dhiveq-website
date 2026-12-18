@@ -126,7 +126,7 @@
 
 <body>
     <header>
-        <h1>🟠 Tilt the Ball</h1>
+        <h1>🟠 Get Secure OTP</h1>
         <div class="stats"><span class="pill">Time <b id="time">0.0</b>s</span><span class="pill">Best <b
                     id="best">—</b></span></div>
     </header>
@@ -145,7 +145,7 @@
             let w = 500, h = 500, dpr = 1, raf = 0, running = false, elapsed = 0, last = 0, best = null;
             let ball = { x: 0, y: 0, vx: 0, vy: 0, r: 13 }, target = { x: 0, y: 0, r: 28 };
             let raw = { beta: null, gamma: null }, base = { beta: 0, gamma: 0 }, keys = {};
-            let sensorSeen = false, permissionState = 'not requested';
+            let sensorSeen = false, permissionState = 'not requested', wonDigit = null;
             const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
             function resize() {
                 const r = canvas.getBoundingClientRect(); dpr = Math.min(devicePixelRatio || 1, 2); w = r.width; h = r.height;
@@ -163,6 +163,7 @@
                 ctx.beginPath(); ctx.ellipse(ball.x + 3, ball.y + 6, ball.r, ball.r * .7, 0, 0, 7); ctx.fillStyle = '#0f172a33'; ctx.fill();
                 let bg = ctx.createRadialGradient(ball.x - ball.r * .35, ball.y - ball.r * .4, 2, ball.x, ball.y, ball.r * 1.2); bg.addColorStop(0, '#fff7ed'); bg.addColorStop(.35, '#fb923c'); bg.addColorStop(1, '#c2410c');
                 ctx.beginPath(); ctx.arc(ball.x, ball.y, ball.r, 0, 7); ctx.fillStyle = bg; ctx.fill(); ctx.strokeStyle = '#9a3412'; ctx.lineWidth = 1.5; ctx.stroke();
+                if (wonDigit !== null) { ctx.save(); ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.font = `900 ${Math.min(w, h) * .22}px system-ui`; ctx.lineWidth = 8; ctx.strokeStyle = '#ffffff'; ctx.strokeText(String(wonDigit), w / 2, h * .22); ctx.fillStyle = '#0f766e'; ctx.fillText(String(wonDigit), w / 2, h * .22); ctx.restore(); }
             }
             function orientation(e) {
                 if (e.beta === null || e.gamma === null) return;
@@ -190,7 +191,7 @@
                 cancelAnimationFrame(raf); running = false;
                 $('message').textContent = 'Hold phone flat and still… calibrating';
                 const ok = await enableSensors();
-                ball.x = w * .17; ball.y = h * .8; ball.vx = ball.vy = 0; elapsed = 0; running = true; last = performance.now();
+                ball.x = w * .17; ball.y = h * .8; ball.vx = ball.vy = 0; elapsed = 0; wonDigit = null; running = true; last = performance.now();
                 $('message').textContent = ok ? 'Tilt gently to guide the ball into the centre.' : 'Sensor not detected — try arrow keys or enable motion sensor access.';
                 raf = requestAnimationFrame(loop);
             }
@@ -207,8 +208,8 @@
                 if (ball.y < r) { ball.y = r; ball.vy = Math.abs(ball.vy) * .3 } if (ball.y > h - r) { ball.y = h - r; ball.vy = -Math.abs(ball.vy) * .3 }
                 $('time').textContent = elapsed.toFixed(1); draw();
                 if (Math.hypot(ball.x - target.x, ball.y - target.y) < target.r - ball.r * .25) {
-                    running = false; if (best === null || elapsed < best) { best = elapsed; $('best').textContent = best.toFixed(1) + 's' }
-                    $('message').textContent = '🎉 Great job! Tap Start / Calibrate to play again.'; draw(); return;
+                    running = false; wonDigit = Math.floor(10000 + Math.random() * 90000); if (best === null || elapsed < best) { best = elapsed; $('best').textContent = best.toFixed(1) + 's' }
+                    $('message').textContent = `🎉 You made it! Your 5-digit number is ${wonDigit}. Tap Start / Calibrate to play again.`; draw(); return;
                 }
                 raf = requestAnimationFrame(loop);
             }
